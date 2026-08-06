@@ -13,8 +13,9 @@ ArcEngine is built to be:
 
 This repository contains:
 - A world graph schema (`world/world.json`)
-- A Python loader and world graph API (`arcengine/`)
-- A Gradio-based prototype UI (`main.py`)
+- A Python loader and world graph API (`engine/`)
+- A CLI harness for traversal (`main.py`)
+- A Gradio UI stub (`engine/ui.py`) reserved for a later phase
 - Tools for expanding the world with characters, arcs, and branching choices
 
 ArcEngine is intentionally simple. It is designed to grow organically as your world 
@@ -65,15 +66,21 @@ The core JSON schema is stable and future-proof.
 
 ### 1. Install dependencies
 
+```
 pip install -r requirements.txt
+```
 
-### 2. Run the prototype UI
+(Currently stdlib-only; no third-party packages required.)
 
-python main
+### 2. Run the CLI harness
+
+```
+python main.py
+```
 
 ### 3. Explore the world
-The Gradio interface will load the `start` node and allow you to navigate through 
-the branching story.
+The CLI loads the `start` node, prints its text and choices, and lets you walk
+the branching story. History is printed when the path ends or you quit.
 
 ---
 
@@ -113,13 +120,18 @@ This schema is intentionally minimal and easy to load into Python.
 
 ---
 
+## Docs
+
+- [Jenkins — suggested usage](docs/jenkins.md) — CI gate for the core (not a story runner)
+
 ## Developer Notes
 
 - All world data lives in `world/world.json`
-- The loader (`arcengine/loader.py`) handles validation and access
-- The world graph API (`arcengine/world.py`) provides convenience methods
-- The UI (`arcengine/ui.py`) is a minimal Gradio prototype
-- `main.py` launches the app
+- The loader (`engine/loader.py`) handles validation and load-time checks
+- The schema (`engine/schema.py`) validates and normalizes nodes
+- The world graph API (`engine/world.py`) provides `get` / `choices` / `step` / history
+- The UI (`engine/ui.py`) is reserved for a future Gradio prototype
+- `main.py` launches the CLI traversal harness
 
 ArcEngine is designed to be extended. Add new nodes, characters, and arcs by 
 editing the world JSON file or by building tools that generate nodes programmatically.
