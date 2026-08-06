@@ -1,2 +1,1 @@
-# ArcEngine currently uses the Python standard library only.
-# Gradio and other UI dependencies will be added in a later phase.
+pytest>=8.0.0

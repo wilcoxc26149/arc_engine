@@ -2,27 +2,23 @@
 
 ArcEngine is a deterministic world loader and traversal core. Unlike
 `cognee_write_back_loop` (where Jenkins *runs* the product loop), Jenkins here
-should **gate the engine** — prove the graph and API stay correct.
+**gates the engine** — prove the graph and API stay correct.
 
 Your Jenkins is on host port **8081** (`http://localhost:8081`). Prefer the
 same `windows-host` agent label used by the write-back job.
 
-## Best use right now: CI for the core
+## Pipeline (implemented)
 
-Recommended pipeline stages:
+[`Jenkinsfile`](../Jenkinsfile) runs these stages on `windows-host`:
 
-1. **Checkout + venv** — create/activate `.venv`, install from `requirements.txt`
-   (stdlib-only today; still keeps the job pattern consistent).
-2. **Validate world** — load `world/world.json` through `engine.loader.load_world`
-   (or `World(...)`). Fail the build on schema errors or broken choice targets.
-3. **Unit tests** — cover `get` / `step` / history / missing node / bad choice
-   target once a `tests/` suite exists.
-4. **Headless traversal smoke** — script a fixed path (e.g.
-   `start → lantern_trail → cottage`) and assert the history list. Do **not**
-   run interactive `main.py` (it needs stdin).
+1. **Checkout + Setup** — create/activate `.venv`, `pip install -r requirements.txt`
+2. **Validate world** — `python scripts/validate_world.py` (schema + choice targets)
+3. **Unit tests** — `python -m pytest -q` ([`tests/test_world.py`](../tests/test_world.py))
+4. **Traversal smoke** — `python scripts/smoke_traversal.py` walks
+   `start → lantern_trail → cottage` and writes `artifacts/traversal-report.txt`
+5. **Archive** — fingerprints `artifacts/traversal-report.txt`
 
-Optional: archive a short `artifacts/traversal-report.txt` for build history
-parity with other jobs.
+No LLM credentials are required.
 
 ## What not to use Jenkins for yet
 
@@ -40,9 +36,18 @@ same CI-vs-product split as the write-back repo.
 
 1. New Item → Pipeline → name e.g. `arc-engine-ci`
 2. Pipeline → Definition: **Pipeline script from SCM**
-3. SCM: Git → your `arc_engine` remote
-4. Branch: `*/master` (or `*/main` once renamed)
-5. Script Path: `Jenkinsfile` (add when you wire the pipeline)
+3. SCM: Git → `https://github.com/wilcoxc26149/arc_engine.git`
+4. Branch: `*/master`
+5. Script Path: `Jenkinsfile`
 6. Save → **Build Now**
 
-No LLM credentials are required for the core CI job.
+## Local equivalent
+
+```bat
+python -m venv .venv
+call .venv\Scripts\activate.bat
+pip install -r requirements.txt
+python scripts\validate_world.py
+python -m pytest -q
+python scripts\smoke_traversal.py
+```
