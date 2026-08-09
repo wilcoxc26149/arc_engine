@@ -62,7 +62,7 @@ pipeline {
 
   post {
     failure {
-      echo 'ArcEngine CI failed. Check world.json schema/links, unit tests, or smoke path.'
+      echo 'ArcEngine CI failed. Check world modules/schema/links, unit tests, or smoke path.'
     }
   }
 }

@@ -1,4 +1,4 @@
-"""Validate world/world.json; exit non-zero on load/schema errors."""
+"""Validate world modules via world/world.json manifest; exit non-zero on errors."""
 
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ from engine.loader import LoadError, load_world
 
 
 def main() -> int:
-    world_path = ROOT / "world" / "world.json"
+    world_dir = ROOT / "world"
     try:
-        nodes = load_world(world_path)
+        nodes = load_world(world_dir)
     except LoadError as exc:
         print(f"VALIDATE FAIL: {exc}", file=sys.stderr)
         return 1
 
-    print(f"VALIDATE OK: {len(nodes)} nodes in {world_path}")
+    print(f"VALIDATE OK: {len(nodes)} nodes in {world_dir}")
     return 0
 
 

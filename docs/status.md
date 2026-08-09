@@ -1,0 +1,51 @@
+# ArcEngine — status
+
+Living checklist for what is done and what is next. Update this when work lands or priorities shift.
+
+When returning to this project, say **Backlog** (or ask what to work on). The agent reads this file and offers **Next** items as choices before starting work.
+
+## Done
+
+### Core engine
+- [x] World graph schema (`story | character | location | event | item`)
+- [x] Loader validation (schema + choice targets)
+- [x] `World` traversal API (`get` / `choices` / `step` / history)
+- [x] CLI harness (`main.py`)
+
+### World content
+- [x] Forest path: crossroads → lantern / ridge → cottage
+- [x] Mira character arc (journal item, ledger, oath, footfalls)
+- [x] Modular world files (`world.json` manifest + modules)
+
+### Traveler creation
+- [x] Graph-driven traveler creation (name → origin → career → event → traits)
+- [x] Draft stamping via `attributes.creation` + `finalize_traveler`
+- [x] Data-driven creation options (`creation_options.json` expanded at load)
+
+### CI / tests
+- [x] Jenkins gate job `arc-engine-ci` (validate → pytest → smoke → archive)
+- [x] Unit tests for load, traversal, creation, module merge, option expansion
+- [x] Smoke path: creation → traveler → start → lantern_trail → cottage
+
+## Next
+
+Prioritized near-term work:
+
+1. **Inventory / take item** — engine state so a character can take/hold items (e.g. journal), not only visit item nodes
+2. **Smarter smoke coverage** — keep one golden path; add parametrized or sampled creation branches
+3. **Trait-gated choices** — let traveler traits influence available dialogue / branches (needs light world state / conditions)
+
+## Later
+
+- Gradio UI (`engine/ui.py` still reserved)
+- Conditional / return visits (flags, revisited nodes)
+- LLM-assisted node generation
+- Cognee ingestion / recall for world lore
+- Agentic NPC behavior
+- Second Jenkins “product loop” job (only when agentic / Cognee layers exist)
+
+## Notes
+
+- CI gates the **engine**, it does not run interactive `main.py`
+- Prefer new world **modules** over growing a single JSON file
+- Prefer appending **creation options** over hand-authoring creation leaf nodes

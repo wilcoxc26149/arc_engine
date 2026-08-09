@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-VALID_TYPES = frozenset({"story", "character", "location", "event"})
+VALID_TYPES = frozenset({"story", "character", "location", "event", "item"})
 REQUIRED_FIELDS = ("type", "title", "text")
 
 

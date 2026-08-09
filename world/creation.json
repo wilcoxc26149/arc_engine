@@ -1,0 +1,65 @@
+{
+  "creation_options": "creation_options.json",
+  "nodes": {
+    "create_begin": {
+      "type": "story",
+      "title": "Before the Mist",
+      "text": "Before the forest takes your name, you choose who carries it. Answer a few quiet questions. Each choice becomes part of you.",
+      "attributes": {},
+      "hooks": ["Character creation begins here."],
+      "choices": []
+    },
+    "create_career": {
+      "type": "story",
+      "title": "Your Work",
+      "text": "Trade leaves marks. Which path did you walk long enough that it still shows?",
+      "choices": []
+    },
+    "create_event": {
+      "type": "story",
+      "title": "A Defining Turn",
+      "text": "Something bent your path toward this mist. Which turn still lives in you?",
+      "choices": []
+    },
+    "create_trait": {
+      "type": "story",
+      "title": "First Trait",
+      "text": "Choose the trait that shows first when the path grows uncertain.",
+      "choices": []
+    },
+    "create_trait_second": {
+      "type": "story",
+      "title": "Second Trait",
+      "text": "Add one more mark - or decide you are finished.",
+      "choices": []
+    },
+    "create_ready": {
+      "type": "story",
+      "title": "Gathered",
+      "text": "The mist thins enough to show a fork ahead. You know who you are - at least enough to take the first step.",
+      "attributes": {
+        "finalize_traveler": true
+      },
+      "hooks": ["The traveler is ready to enter the world graph."],
+      "choices": [
+        {
+          "id": "traveler",
+          "label": "See who you have become"
+        }
+      ]
+    },
+    "traveler": {
+      "type": "character",
+      "title": "Traveler",
+      "text": "You have not finished becoming yourself yet.",
+      "attributes": {},
+      "hooks": ["Complete character creation to shape this node."],
+      "choices": [
+        {
+          "id": "start",
+          "label": "Enter the forest"
+        }
+      ]
+    }
+  }
+}

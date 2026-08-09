@@ -1,0 +1,137 @@
+{
+  "nodes": {
+    "mira_journal": {
+      "type": "item",
+      "title": "Mira's Journal",
+      "text": "A cloth-bound journal, spine cracked from damp and use. The open page lists lantern stations in a neat hand - oil mix, splice dates, which branch fails first after rain. A charcoal sketch of the ridge sits in the margin, labeled lookout. Under the sketch, a second hand once wrote a name and scratched it out. The ink of the last line is still dark.",
+      "attributes": {
+        "owner": "mira",
+        "found_at": "cottage"
+      },
+      "hooks": [
+        "The unfinished entry points to someone who left in a hurry.",
+        "A scratched-out name suggests Mira is not the first keeper of this book."
+      ],
+      "choices": [
+        {
+          "id": "mira",
+          "label": "Read the unfinished entry"
+        }
+      ]
+    },
+    "mira": {
+      "type": "character",
+      "title": "Mira, Lantern Keeper",
+      "text": "The writer is Mira. She keeps the trail lit so travelers do not vanish between the trees - a duty she inherited, not one she chose lightly. Her notes are careful to the point of tenderness: which oil burns longest, which branch needs splicing after rain, which lantern she checks first when fog returns. She marks the ridge as a lookout, never a shortcut. The last entry breaks off mid-sentence: footfalls on the lantern trail, kettle still whispering, and Mira already reaching for the door.",
+      "attributes": {
+        "origin": "forest edge",
+        "career": "lantern keeper",
+        "defining_event": "Took the cottage keys the winter the previous keeper walked into the fog and did not return",
+        "traits": [
+          "methodical",
+          "watchful",
+          "hospitable",
+          "stubborn"
+        ],
+        "fears": [
+          "unlit stretches of trail",
+          "footfalls that stop answering"
+        ],
+        "keeps": [
+          "mira_journal",
+          "mira_ledger"
+        ]
+      },
+      "hooks": [
+        "Mira went out to meet someone on the lantern trail.",
+        "She answered the door because silence on the trail is worse than strangers.",
+        "The previous keeper's fate still shapes how Mira counts every lantern."
+      ],
+      "choices": [
+        {
+          "id": "mira_ledger",
+          "label": "Open the lantern ledger tucked in the back"
+        },
+        {
+          "id": "mira_oath",
+          "label": "Read how she became keeper"
+        },
+        {
+          "id": "mira_footfalls",
+          "label": "Follow what the unfinished entry implies"
+        }
+      ]
+    },
+    "mira_ledger": {
+      "type": "item",
+      "title": "Lantern Ledger",
+      "text": "A thinner booklet, sewn into the journal's back cover. Stations are numbered from the crossroads to the cottage: oil ratios, wick lengths, the date Mira last climbed for each lamp. Station three is circled twice - the branch there softens after every storm. In the margin she wrote, small and firm: if three fails, walk it yourself before dusk.",
+      "attributes": {
+        "owner": "mira",
+        "found_at": "mira_journal",
+        "kind": "ledger"
+      },
+      "hooks": [
+        "Station three is Mira's weak point on the trail.",
+        "The ledger is a map of her nights as much as of the forest."
+      ],
+      "choices": [
+        {
+          "id": "mira",
+          "label": "Return to Mira's unfinished page"
+        },
+        {
+          "id": "mira_oath",
+          "label": "Read how she became keeper"
+        }
+      ]
+    },
+    "mira_oath": {
+      "type": "event",
+      "title": "The Winter She Stayed",
+      "text": "Years back, the previous keeper - only ever called Old Wren in Mira's hand - walked the lantern trail into a white fog and never came home. Mira was meant to visit for a season, mend wicks, leave. Instead she found the cottage keys on the table and the trail going dark lamp by lamp. She lit them again, one by one, and wrote a single line she still copies into each new journal: keep the path answerable.",
+      "attributes": {
+        "related_character": "mira",
+        "season": "winter",
+        "predecessor": "Old Wren"
+      },
+      "hooks": [
+        "Old Wren vanished into fog on the same trail Mira now keeps.",
+        "Mira's hospitality is a vow: the path must answer when called."
+      ],
+      "choices": [
+        {
+          "id": "mira",
+          "label": "Return to Mira's unfinished page"
+        },
+        {
+          "id": "mira_footfalls",
+          "label": "Consider the footfalls she heard"
+        }
+      ]
+    },
+    "mira_footfalls": {
+      "type": "event",
+      "title": "Footfalls on the Trail",
+      "text": "Mira does not write strangers as threats. Unanswered steps are what frighten her - the sound of someone stopping between lanterns. The unfinished entry names no visitor, only the rhythm: two sets of steps, then one, then none long enough that she set the kettle down and went out with a spare wick in her pocket. If she found them, she has not come back to finish the page.",
+      "attributes": {
+        "related_character": "mira",
+        "location": "lantern_trail"
+      },
+      "hooks": [
+        "Two sets of steps became one - then silence.",
+        "Mira left carrying a spare wick, not a weapon."
+      ],
+      "choices": [
+        {
+          "id": "mira",
+          "label": "Return to Mira's unfinished page"
+        },
+        {
+          "id": "cottage",
+          "label": "Look up from the journal at the empty cottage"
+        }
+      ]
+    }
+  }
+}
