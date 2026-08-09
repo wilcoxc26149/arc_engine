@@ -1,53 +1,7 @@
 {
-  "nodes": {
-    "start": {
-      "type": "story",
-      "title": "Crossroads",
-      "text": "You stand at a fork in a quiet forest path. Morning mist hangs between the trees. To the left, a worn trail leads toward distant lantern light. To the right, the path climbs toward a ridge and open sky.",
-      "attributes": {},
-      "hooks": ["A traveler pauses here for the first time."],
-      "choices": [
-        {
-          "id": "lantern_trail",
-          "label": "Follow the lantern light"
-        },
-        {
-          "id": "ridge_path",
-          "label": "Climb toward the ridge"
-        }
-      ]
-    },
-    "lantern_trail": {
-      "type": "story",
-      "title": "Lantern Trail",
-      "text": "The trail narrows. Soft lanterns hang from low branches, each casting a warm circle on the dirt. Ahead, a small cottage door stands ajar.",
-      "choices": [
-        {
-          "id": "cottage",
-          "label": "Approach the cottage"
-        }
-      ]
-    },
-    "ridge_path": {
-      "type": "story",
-      "title": "Ridge Path",
-      "text": "The climb is steep but short. At the top, wind clears the mist and you see the forest stretch to the horizon - and the same cottage roof below, marked by a thin ribbon of smoke.",
-      "choices": [
-        {
-          "id": "cottage",
-          "label": "Descend toward the cottage"
-        }
-      ]
-    },
-    "cottage": {
-      "type": "location",
-      "title": "The Cottage",
-      "text": "Inside, a kettle whispers on the stove. Whoever lives here left recently - a map on the table shows both the lantern trail and the ridge, meeting at this mark. Your path ends here, for now.",
-      "attributes": {
-        "origin": "forest edge"
-      },
-      "hooks": ["Someone will return soon."],
-      "choices": []
-    }
-  }
+  "includes": [
+    "creation.json",
+    "forest.json",
+    "characters/mira.json"
+  ]
 }

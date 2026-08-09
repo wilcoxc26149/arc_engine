@@ -9,7 +9,7 @@ from engine.world import World, WorldError
 
 
 def _world_path() -> Path:
-    return Path(__file__).resolve().parent / "world" / "world.json"
+    return Path(__file__).resolve().parent / "world"
 
 
 def _print_node(node_id: str, node: dict) -> None:
@@ -27,15 +27,31 @@ def _print_node(node_id: str, node: dict) -> None:
         print(f"  {i}. {choice['label']}")
 
 
+def _prompt_name(world: World) -> None:
+    while True:
+        raw = input("What is your name, traveler? ").strip()
+        if not raw:
+            print("Enter a name to continue.")
+            continue
+        try:
+            world.set_traveler_name(raw)
+        except WorldError as exc:
+            print(f"error: {exc}")
+            continue
+        return
+
+
 def main() -> int:
     world = World(_world_path())
+    _prompt_name(world)
+
     try:
-        node = world.step("start")
+        node = world.step("create_begin")
     except WorldError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
-    _print_node("start", node)
+    _print_node("create_begin", node)
 
     while True:
         choices = world.choices(world.current)
@@ -65,8 +81,18 @@ def main() -> int:
             return 1
         _print_node(target, node)
 
+        if target == "create_ready":
+            print()
+            print("Your traveler")
+            print("-" * 40)
+            print(world.traveler_sheet())
+
     print()
     print("History:", " -> ".join(world.history))
+    if world.traveler.get("origin"):
+        print()
+        print("Traveler:", world.traveler.get("name", "Traveler"))
+        print(world.traveler_sheet())
     return 0
 
 

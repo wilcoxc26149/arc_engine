@@ -1,0 +1,16 @@
+---
+description: Backlog — offer open ArcEngine work from docs/status.md as choices
+alwaysApply: true
+---
+
+# Backlog
+
+When the user starts a session on ArcEngine, wants to "come back" / "continue" / "what next" / "backlog", or asks what to work on:
+
+1. Read `docs/status.md` (source of truth for Done / Next / Later).
+2. Briefly confirm recent Done only if useful (one line max).
+3. Present the **Next** items as a numbered choice list. Include **Later** only if they ask for a fuller menu or Next is empty.
+4. Wait for them to pick (by number or name). Do not start implementing until they choose—unless they already named a specific task.
+5. After finishing a chosen item, update `docs/status.md` (move to Done, adjust Next/Later).
+
+If `docs/status.md` is missing, say so and help recreate it from the repo state before offering work.

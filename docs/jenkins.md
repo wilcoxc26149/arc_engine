@@ -12,10 +12,11 @@ same `windows-host` agent label used by the write-back job.
 [`Jenkinsfile`](../Jenkinsfile) runs these stages on `windows-host`:
 
 1. **Checkout + Setup** — create/activate `.venv`, `pip install -r requirements.txt`
-2. **Validate world** — `python scripts/validate_world.py` (schema + choice targets)
+2. **Validate world** — `python scripts/validate_world.py` (merge modules + schema + choice targets)
 3. **Unit tests** — `python -m pytest -q` ([`tests/test_world.py`](../tests/test_world.py))
 4. **Traversal smoke** — `python scripts/smoke_traversal.py` walks
-   `start → lantern_trail → cottage` and writes `artifacts/traversal-report.txt`
+   creation → `traveler` → `start → lantern_trail → cottage`, asserts the
+   traveler draft/node, and writes `artifacts/traversal-report.txt`
 5. **Archive** — fingerprints `artifacts/traversal-report.txt`
 
 No LLM credentials are required.
@@ -38,7 +39,7 @@ same CI-vs-product split as the write-back repo.
 |---|---|
 | **Job name** | `arc-engine-ci` |
 | **URL** | `http://localhost:8081/job/arc-engine-ci/` |
-| **Status** | Created; pipeline passes (validate → pytest → traversal smoke → archive) |
+| **Status** | Created; pipeline passes (validate → pytest → creation+traversal smoke → archive) |
 | **Agent** | `windows-host` |
 | **Definition** | Pipeline script from SCM → this repo’s `Jenkinsfile` on `*/master` |
 

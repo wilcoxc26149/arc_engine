@@ -12,7 +12,7 @@ ArcEngine is built to be:
 - Future-ready for agentic AI systems
 
 This repository contains:
-- A world graph schema (`world/world.json`)
+- Modular world graph data (`world/`, merged via `world/world.json`)
 - A Python loader and world graph API (`engine/`)
 - A CLI harness for traversal (`main.py`)
 - A Gradio UI stub (`engine/ui.py`) reserved for a later phase
@@ -32,9 +32,10 @@ ArcEngine worlds are defined as a graph of nodes. Each node represents:
 - A character
 - A location
 - An event
+- An item
 
 Nodes contain:
-- `type` — story | character | location | event
+- `type` — story | character | location | event | item
 - `title` — display name
 - `text` — main body content
 - `attributes` — optional structured metadata
@@ -46,9 +47,18 @@ Each node may contain zero or more choices. A choice links to another node by ID
 This creates a directed graph that users can traverse.
 
 ### Characters
-Characters are first-class nodes. They can be created manually or through a 
-Traveler-style character creation flow. Characters can participate in story arcs 
-just like any other node.
+Characters are first-class nodes. The player traveler is built through a
+graph-driven creation flow (`create_begin` → origin → career → event → traits).
+Creation nodes may set `attributes.creation` fields; `create_ready` sets
+`finalize_traveler` to write the assembled `traveler` character. Option lists
+(origin, career, event, traits) live in `world/creation_options.json` and are
+expanded into leaf nodes at load time. NPCs such as
+Mira remain authored under `world/characters/`.
+
+### World modules
+World data is split across JSON modules listed in `world/world.json` (`includes`).
+The loader merges modules, rejects duplicate IDs, then validates choice targets.
+See [world/README.md](world/README.md).
 
 ### Extensibility
 ArcEngine is designed to support future layers:
@@ -78,20 +88,31 @@ pip install -r requirements.txt
 python main.py
 ```
 
-### 3. Explore the world
-The CLI loads the `start` node, prints its text and choices, and lets you walk
-the branching story. History is printed when the path ends or you quit.
+### 3. Create a traveler, then explore
+The CLI starts at `create_begin`: you name yourself, then choose origin, career,
+defining event, and traits. Those choices stamp a `traveler` character node.
+From there you enter the forest at `start` and walk the branching story.
+History (and your traveler sheet) print when the path ends or you quit.
 
 ---
 
 ## World Graph Specification
 
-Each world file must contain:
+Module files contain a top-level ``nodes`` object. The manifest (`world/world.json`)
+lists modules to merge:
+
+```
+{
+  "includes": ["creation.json", "forest.json", "characters/mira.json"]
+}
+```
+
+Each node must contain:
 
 {
 "nodes": {
 "node_id": {
-"type": "story | character | location | event",
+"type": "story | character | location | event | item",
 "title": "Human-readable title",
 "text": "Main body text for display",
 
@@ -122,12 +143,14 @@ This schema is intentionally minimal and easy to load into Python.
 
 ## Docs
 
+- [Status — done / next / later](docs/status.md) — living checklist for this project
 - [Jenkins — suggested usage](docs/jenkins.md) — CI gate for the core (not a story runner)
 
 ## Developer Notes
 
-- All world data lives in `world/world.json`
-- The loader (`engine/loader.py`) handles validation and load-time checks
+- World data lives under `world/` as modules merged by `world/world.json`
+- Traveler option lists live in `world/creation_options.json` (expanded at load)
+- The loader (`engine/loader.py`) merges modules, expands creation options, validates, and checks links
 - The schema (`engine/schema.py`) validates and normalizes nodes
 - The world graph API (`engine/world.py`) provides `get` / `choices` / `step` / history
 - The UI (`engine/ui.py`) is reserved for a future Gradio prototype

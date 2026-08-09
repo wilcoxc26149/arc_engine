@@ -1,0 +1,156 @@
+{
+  "stages": [
+    {
+      "hub": "create_begin",
+      "prefix": "create_origin",
+      "field": "origin",
+      "next": "create_career",
+      "next_label": "What work shaped your hands?",
+      "node_type": "story",
+      "options": [
+        {
+          "id": "forest",
+          "label": "I come from the forest edge",
+          "title": "Forest Edge",
+          "text": "You grew up where trees thin into path and path into door. Night sounds are familiar; silence is what you notice first.",
+          "value": "forest edge"
+        },
+        {
+          "id": "harbor",
+          "label": "I come from a harbor town",
+          "title": "Harbor Town",
+          "text": "You grew up on salt air and shifting schedules - ships leave, ships return, and people learn to read weather in a stranger's face.",
+          "value": "harbor town"
+        },
+        {
+          "id": "hills",
+          "label": "I come from the wind-cut hills",
+          "title": "Wind-Cut Hills",
+          "text": "You grew up under open sky, where landmarks are stones and storms. Distance taught you patience; wind taught you to keep moving.",
+          "value": "wind-cut hills"
+        }
+      ]
+    },
+    {
+      "hub": "create_career",
+      "prefix": "create_career",
+      "field": "career",
+      "next": "create_event",
+      "next_label": "What sent you walking this way?",
+      "node_type": "story",
+      "options": [
+        {
+          "id": "wanderer",
+          "label": "Wanderer - roads, errands, and other people's messages",
+          "title": "Wanderer",
+          "text": "You learned people by their thresholds - who offers water, who bars the door. Maps matter less than the next kind face.",
+          "value": "wanderer"
+        },
+        {
+          "id": "scribe",
+          "label": "Scribe - ledgers, letters, and careful ink",
+          "title": "Scribe",
+          "text": "You learned that a true line can save a life, and a false one can end it. Your hands still smell faintly of ink.",
+          "value": "scribe"
+        },
+        {
+          "id": "warden",
+          "label": "Warden - watches, boundaries, and keeping folk safe",
+          "title": "Warden",
+          "text": "You learned the difference between a watch kept and a watch abandoned. Your eyes still go to the dark between lights.",
+          "value": "warden"
+        }
+      ]
+    },
+    {
+      "hub": "create_event",
+      "prefix": "create_event",
+      "field": "defining_event",
+      "next": "create_trait",
+      "next_label": "What trait do others notice first?",
+      "node_type": "event",
+      "options": [
+        {
+          "id": "loss",
+          "label": "A loss I could not mend",
+          "title": "Unmended Loss",
+          "text": "Someone left a space you still walk around. You came looking for a place where absence is tended, not ignored.",
+          "value": "They carry an unmended loss that still steers their steps."
+        },
+        {
+          "id": "promise",
+          "label": "A promise I have not yet kept",
+          "title": "Unkept Promise",
+          "text": "You gave your word, and the road to keeping it runs through these trees. You will not turn aside lightly.",
+          "value": "They walk under an unkept promise that still binds them."
+        },
+        {
+          "id": "escape",
+          "label": "An escape I still do not name aloud",
+          "title": "Unnamed Escape",
+          "text": "You left somewhere that would not let you breathe. The forest does not ask for the name of what you fled - only whether you keep going.",
+          "value": "They fled something they still will not name aloud."
+        }
+      ]
+    },
+    {
+      "hub": "create_trait",
+      "prefix": "create_trait",
+      "field": "traits",
+      "next": "create_trait_second",
+      "next_label": "Choose a second trait",
+      "node_type": "story",
+      "options": [
+        {
+          "id": "watchful",
+          "label": "Watchful",
+          "title": "Watchful",
+          "text": "You notice the missing lantern before the missing person. Caution is how you care.",
+          "value": "watchful"
+        },
+        {
+          "id": "bold",
+          "label": "Bold",
+          "title": "Bold",
+          "text": "You step first when others hesitate. Fear arrives late, if at all.",
+          "value": "bold"
+        },
+        {
+          "id": "gentle",
+          "label": "Gentle",
+          "title": "Gentle",
+          "text": "You leave doors softer than you found them. Strength, for you, is how little you break.",
+          "value": "gentle"
+        }
+      ]
+    },
+    {
+      "hub": "create_trait_second",
+      "prefix": "create_trait2",
+      "field": "traits",
+      "next": "create_ready",
+      "next_label": "Gather yourself",
+      "node_type": "story",
+      "skip": {
+        "id": "create_ready",
+        "label": "No more - I am ready"
+      },
+      "options": [
+        {
+          "id": "curious",
+          "label": "Curious",
+          "title": "Curious",
+          "text": "An open door is an invitation. You will read the journal.",
+          "value": "curious"
+        },
+        {
+          "id": "stubborn",
+          "label": "Stubborn",
+          "title": "Stubborn",
+          "text": "Once you set a course, weather is only commentary. You finish what you start.",
+          "value": "stubborn"
+        }
+      ]
+    }
+  ]
+}

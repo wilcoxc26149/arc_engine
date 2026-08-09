@@ -1,4 +1,4 @@
-"""Headless traversal smoke: walk a fixed path and write a report artifact."""
+"""Headless traversal smoke: creation + forest path, write report artifact."""
 
 from __future__ import annotations
 
@@ -12,16 +12,35 @@ if str(ROOT) not in sys.path:
 
 from engine.world import World, WorldError
 
-WORLD_PATH = ROOT / "world" / "world.json"
+WORLD_PATH = ROOT / "world"
 REPORT_PATH = ROOT / "artifacts" / "traversal-report.txt"
 
-# Fixed path through the sample world (lantern branch).
-EXPECTED_PATH = ["start", "lantern_trail", "cottage"]
+# Fixed path: traveler creation, then lantern branch into the cottage.
+EXPECTED_PATH = [
+    "create_begin",
+    "create_origin_forest",
+    "create_career",
+    "create_career_wanderer",
+    "create_event",
+    "create_event_promise",
+    "create_trait",
+    "create_trait_watchful",
+    "create_trait_second",
+    "create_trait2_curious",
+    "create_ready",
+    "traveler",
+    "start",
+    "lantern_trail",
+    "cottage",
+]
+
+SMOKE_NAME = "Smoke Traveler"
 
 
 def main() -> int:
     world = World(WORLD_PATH)
     try:
+        world.set_traveler_name(SMOKE_NAME)
         for node_id in EXPECTED_PATH:
             world.step(node_id)
     except WorldError as exc:
@@ -42,6 +61,38 @@ def main() -> int:
         )
         return 1
 
+    expected_traveler = {
+        "name": SMOKE_NAME,
+        "origin": "forest edge",
+        "career": "wanderer",
+        "defining_event": "They walk under an unkept promise that still binds them.",
+        "traits": ["watchful", "curious"],
+    }
+    for key, value in expected_traveler.items():
+        if world.traveler.get(key) != value:
+            print(
+                f"SMOKE FAIL: traveler[{key!r}]={world.traveler.get(key)!r} "
+                f"!= {value!r}",
+                file=sys.stderr,
+            )
+            return 1
+
+    traveler = world.get("traveler")
+    if traveler["title"] != SMOKE_NAME:
+        print(
+            f"SMOKE FAIL: traveler title {traveler['title']!r} != {SMOKE_NAME!r}",
+            file=sys.stderr,
+        )
+        return 1
+    if traveler["attributes"].get("traits") != expected_traveler["traits"]:
+        print(
+            f"SMOKE FAIL: traveler node traits "
+            f"{traveler['attributes'].get('traits')!r} != "
+            f"{expected_traveler['traits']!r}",
+            file=sys.stderr,
+        )
+        return 1
+
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     report = "\n".join(
@@ -51,6 +102,7 @@ def main() -> int:
             f"world: {WORLD_PATH}",
             f"path: {' -> '.join(world.history)}",
             f"current: {world.current}",
+            f"traveler: {world.traveler_sheet().replace(chr(10), ' | ')}",
             "result: PASS",
             "",
         ]
