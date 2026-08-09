@@ -32,9 +32,21 @@ Keep this job as a fast PR/gate pipeline. When ArcEngine gains agentic world
 expansion or Cognee ingestion, add a second scheduled “product loop” job —
 same CI-vs-product split as the write-back repo.
 
-## Create the Pipeline job
+## Live job
 
-1. New Item → Pipeline → name e.g. `arc-engine-ci`
+| | |
+|---|---|
+| **Job name** | `arc-engine-ci` |
+| **URL** | `http://localhost:8081/job/arc-engine-ci/` |
+| **Status** | Created; pipeline passes (validate → pytest → traversal smoke → archive) |
+| **Agent** | `windows-host` |
+| **Definition** | Pipeline script from SCM → this repo’s `Jenkinsfile` on `*/master` |
+
+## Recreate the Pipeline job
+
+If you need to recreate it from scratch:
+
+1. New Item → Pipeline → name **`arc-engine-ci`**
 2. Pipeline → Definition: **Pipeline script from SCM**
 3. SCM: Git → `https://github.com/wilcoxc26149/arc_engine.git`
 4. Branch: `*/master`
