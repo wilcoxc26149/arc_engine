@@ -63,12 +63,16 @@ See [world/README.md](world/README.md).
 ### Extensibility
 ArcEngine is designed to support future layers:
 - LLM-assisted node generation
-- Cognee ingestion and recall
+- Cognee ingestion and recall — see [docs/cognee-lore.md](docs/cognee-lore.md)
 - Agentic NPC behavior
 - World-state evolution
 - Social narrative feeds
 
 The core JSON schema is stable and future-proof.
+
+Story lore can be exported offline (`scripts/export_world_lore.py`) or ingested
+into Cognee dataset `arc_world_lore` (`scripts/ingest_world_lore.py` /
+`scripts/ask_lore.py`) against the shared Falkor stack.
 
 ---
 

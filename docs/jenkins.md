@@ -25,12 +25,16 @@ No LLM credentials are required.
 
 - Interactive `python main.py` (stdin / REPL)
 - Gradio UI jobs (`engine/ui.py` is still a stub)
-- LLM or Cognee write-back (add a **separate** job only when those layers exist)
+- Live Cognee ingest/ask (`scripts/ingest_world_lore.py`, `scripts/ask_lore.py`) —
+  needs the shared Falkor/Postgres/Redis stack and `requirements-cognee.txt`
+
+Offline lore export (`scripts/export_world_lore.py`) is safe to add to this gate
+later if desired; it does not require Cognee.
 
 ## Later split
 
-Keep this job as a fast PR/gate pipeline. When ArcEngine gains agentic world
-expansion or Cognee ingestion, add a second scheduled “product loop” job —
+Keep this job as a fast PR/gate pipeline. A second scheduled “product loop” job
+can run Cognee world-lore ingest (see [cognee-lore.md](cognee-lore.md)) —
 same CI-vs-product split as the write-back repo.
 
 ## Live job
