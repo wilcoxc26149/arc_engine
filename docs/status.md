@@ -27,6 +27,11 @@ When returning to this project, say **Backlog** (or ask what to work on). The ag
 - [x] Unit tests for load, traversal, creation, module merge, option expansion
 - [x] Smoke path: creation → traveler → start → lantern_trail → cottage
 
+### Cognee lore
+- [x] Story-lore normalize/export (`engine/lore.py`, `scripts/export_world_lore.py`)
+- [x] Live ingest/recall into dataset `arc_world_lore` (append-only; shared Falkor stack)
+- [x] Offline lore unit tests; Cognee deps in `requirements-cognee.txt` (not CI)
+
 ## Next
 
 Prioritized near-term work:
@@ -40,12 +45,12 @@ Prioritized near-term work:
 - Gradio UI (`engine/ui.py` still reserved)
 - Conditional / return visits (flags, revisited nodes)
 - LLM-assisted node generation
-- Cognee ingestion / recall for world lore
 - Agentic NPC behavior
-- Second Jenkins “product loop” job (only when agentic / Cognee layers exist)
+- Second Jenkins “product loop” job (scheduled Cognee ingest / ask; CI stays offline)
 
 ## Notes
 
 - CI gates the **engine**, it does not run interactive `main.py`
 - Prefer new world **modules** over growing a single JSON file
 - Prefer appending **creation options** over hand-authoring creation leaf nodes
+- Cognee lore: see [cognee-lore.md](cognee-lore.md); live ingest is not part of `arc-engine-ci`

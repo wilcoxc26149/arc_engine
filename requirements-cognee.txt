@@ -1,0 +1,18 @@
+# Optional Cognee stack deps for ArcEngine world-lore ingest/recall.
+# Keep the default requirements.txt (pytest-only) for offline CI.
+#
+# Install:
+#   pip install -r requirements-cognee.txt
+#
+# Reuse the cognee_falkordb docker-compose stack (Falkor + Postgres/pgvector + Redis).
+# Copy .env.example → .env and set LLM_API_KEY.
+#
+# Pin cognee <1.3 until Falkor adapter accepts source_ref_key kwargs
+# (cognee-community#142 / PR #143 — not on PyPI yet as 0.3.2).
+# Same pin as cognee_write_back_loop.
+
+cognee[postgres-binary]==1.2.2
+cognee-community-hybrid-adapter-falkor==0.3.1
+python-dotenv>=1.0.0
+asyncpg>=0.29.0
+redis>=5.0.0
