@@ -1,0 +1,10 @@
+# Optional Gradio UI for ArcEngine end-to-end traversal.
+# Keep the default requirements.txt (pytest-only) for offline CI.
+#
+# Install:
+#   pip install -r requirements-ui.txt
+#
+# Run:
+#   python -m engine.ui
+
+gradio>=5.0.0

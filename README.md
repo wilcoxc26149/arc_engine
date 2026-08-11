@@ -15,7 +15,7 @@ This repository contains:
 - Modular world graph data (`world/`, merged via `world/world.json`)
 - A Python loader and world graph API (`engine/`)
 - A CLI harness for traversal (`main.py`)
-- A Gradio UI stub (`engine/ui.py`) reserved for a later phase
+- A Gradio UI for end-to-end creation and traversal (`engine/ui.py`)
 - Tools for expanding the world with characters, arcs, and branching choices
 
 ArcEngine is intentionally simple. It is designed to grow organically as your world 
@@ -84,7 +84,7 @@ into Cognee dataset `arc_world_lore` (`scripts/ingest_world_lore.py` /
 pip install -r requirements.txt
 ```
 
-(Currently stdlib-only; no third-party packages required.)
+(`requirements.txt` is pytest-only for offline CI. The engine itself is stdlib.)
 
 ### 2. Run the CLI harness
 
@@ -92,8 +92,26 @@ pip install -r requirements.txt
 python main.py
 ```
 
-### 3. Create a traveler, then explore
-The CLI starts at `create_begin`: you name yourself, then choose origin, career,
+### 3. Or run the Gradio UI
+
+```
+pip install -r requirements-ui.txt
+python -m engine.ui
+```
+
+On WSL, the Windows `.venv` will not work — use uv for a Linux env:
+
+```
+uv venv .venv-wsl --python 3.12
+uv pip install -r requirements.txt -r requirements-ui.txt --python .venv-wsl
+source .venv-wsl/bin/activate
+python -m engine.ui
+```
+
+Opens on `http://127.0.0.1:7860` — same loop as the CLI (name → creation → forest).
+
+### 4. Create a traveler, then explore
+The CLI and UI start at `create_begin`: you name yourself, then choose origin, career,
 defining event, and traits. Those choices stamp a `traveler` character node.
 From there you enter the forest at `start` and walk the branching story.
 History (and your traveler sheet) print when the path ends or you quit.
@@ -157,8 +175,8 @@ This schema is intentionally minimal and easy to load into Python.
 - The loader (`engine/loader.py`) merges modules, expands creation options, validates, and checks links
 - The schema (`engine/schema.py`) validates and normalizes nodes
 - The world graph API (`engine/world.py`) provides `get` / `choices` / `step` / history
-- The UI (`engine/ui.py`) is reserved for a future Gradio prototype
-- `main.py` launches the CLI traversal harness
+- The UI (`engine/ui.py`) is a Gradio app (`pip install -r requirements-ui.txt`)
+- `main.py` launches the CLI traversal harness; `python -m engine.ui` launches the browser UI
 
 ArcEngine is designed to be extended. Add new nodes, characters, and arcs by 
 editing the world JSON file or by building tools that generate nodes programmatically.
