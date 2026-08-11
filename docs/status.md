@@ -56,4 +56,4 @@ Prioritized near-term work:
 - Prefer new world **modules** over growing a single JSON file
 - Prefer appending **creation options** over hand-authoring creation leaf nodes
 - Cognee lore: see [cognee-lore.md](cognee-lore.md); live ingest is not part of `arc-engine-ci`
-- Gradio UI: `pip install -r requirements-ui.txt` then `python -m engine.ui`
+- Gradio UI: see [gradio-ui.md](gradio-ui.md) (`python -m engine.ui`; WSL → `.venv-wsl` via uv)

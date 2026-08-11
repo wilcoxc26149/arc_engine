@@ -24,7 +24,8 @@ No LLM credentials are required.
 ## What not to use Jenkins for yet
 
 - Interactive `python main.py` (stdin / REPL)
-- Gradio UI jobs (`python -m engine.ui` / `requirements-ui.txt` — local demo only)
+- Gradio UI jobs (`python -m engine.ui` / `requirements-ui.txt` — local demo only;
+  see [gradio-ui.md](gradio-ui.md))
 - Live Cognee ingest/ask (`scripts/ingest_world_lore.py`, `scripts/ask_lore.py`) —
   needs the shared Falkor/Postgres/Redis stack and `requirements-cognee.txt`
 
