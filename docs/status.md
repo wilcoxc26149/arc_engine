@@ -32,6 +32,9 @@ When returning to this project, say **Backlog** (or ask what to work on). The ag
 - [x] Live ingest/recall into dataset `arc_world_lore` (append-only; shared Falkor stack)
 - [x] Offline lore unit tests; Cognee deps in `requirements-cognee.txt` (not CI)
 
+### UI
+- [x] Gradio end-to-end UI (`engine/ui.py`: name → creation → forest; `requirements-ui.txt`)
+
 ## Next
 
 Prioritized near-term work:
@@ -42,7 +45,6 @@ Prioritized near-term work:
 
 ## Later
 
-- Gradio UI (`engine/ui.py` still reserved)
 - Conditional / return visits (flags, revisited nodes)
 - LLM-assisted node generation
 - Agentic NPC behavior
@@ -50,7 +52,8 @@ Prioritized near-term work:
 
 ## Notes
 
-- CI gates the **engine**, it does not run interactive `main.py`
+- CI gates the **engine**, it does not run interactive `main.py` or Gradio
 - Prefer new world **modules** over growing a single JSON file
 - Prefer appending **creation options** over hand-authoring creation leaf nodes
 - Cognee lore: see [cognee-lore.md](cognee-lore.md); live ingest is not part of `arc-engine-ci`
+- Gradio UI: `pip install -r requirements-ui.txt` then `python -m engine.ui`

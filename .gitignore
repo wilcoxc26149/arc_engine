@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+.venv-wsl/
 venv/
 .pytest_cache/
 artifacts/
