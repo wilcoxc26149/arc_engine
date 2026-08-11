@@ -99,7 +99,8 @@ pip install -r requirements-ui.txt
 python -m engine.ui
 ```
 
-On WSL, the Windows `.venv` will not work — use uv for a Linux env:
+On WSL, the Windows `.venv` will not work — use uv for a Linux env (details in
+[docs/gradio-ui.md](docs/gradio-ui.md)):
 
 ```
 uv venv .venv-wsl --python 3.12
@@ -167,6 +168,8 @@ This schema is intentionally minimal and easy to load into Python.
 
 - [Status — done / next / later](docs/status.md) — living checklist for this project
 - [Jenkins — suggested usage](docs/jenkins.md) — CI gate for the core (not a story runner)
+- [Gradio UI](docs/gradio-ui.md) — browser end-to-end loop (Windows + WSL/uv)
+- [Cognee world lore](docs/cognee-lore.md) — export / ingest / ask against `arc_world_lore`
 
 ## Developer Notes
 
@@ -175,7 +178,7 @@ This schema is intentionally minimal and easy to load into Python.
 - The loader (`engine/loader.py`) merges modules, expands creation options, validates, and checks links
 - The schema (`engine/schema.py`) validates and normalizes nodes
 - The world graph API (`engine/world.py`) provides `get` / `choices` / `step` / history
-- The UI (`engine/ui.py`) is a Gradio app (`pip install -r requirements-ui.txt`)
+- The UI (`engine/ui.py`) is a Gradio app — see [docs/gradio-ui.md](docs/gradio-ui.md)
 - `main.py` launches the CLI traversal harness; `python -m engine.ui` launches the browser UI
 
 ArcEngine is designed to be extended. Add new nodes, characters, and arcs by 
