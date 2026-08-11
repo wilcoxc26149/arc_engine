@@ -45,6 +45,7 @@ Prioritized near-term work:
 
 ## Later
 
+- **Forgotten Self** — competing game pitch (nameless wake, gray value probes, earn-your-name, chaos routing, quit→NPC); one future title on multi-game ArcEngine. Design: [forgotten-self.md](forgotten-self.md); plan archive: [forgotten_self_design.plan.md](forgotten_self_design.plan.md). Sleeping on it — do not spin the repo until revisited.
 - Conditional / return visits (flags, revisited nodes)
 - LLM-assisted node generation
 - Agentic NPC behavior
@@ -57,3 +58,4 @@ Prioritized near-term work:
 - Prefer appending **creation options** over hand-authoring creation leaf nodes
 - Cognee lore: see [cognee-lore.md](cognee-lore.md); live ingest is not part of `arc-engine-ci`
 - Gradio UI: see [gradio-ui.md](gradio-ui.md) (`python -m engine.ui`; WSL → `.venv-wsl` via uv)
+- Forgotten Self pitch: see [forgotten-self.md](forgotten-self.md); plan archive: [forgotten_self_design.plan.md](forgotten_self_design.plan.md) (Later; not Next)
