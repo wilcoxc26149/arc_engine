@@ -26,6 +26,7 @@ When returning to this project, say **Backlog** (or ask what to work on). The ag
 - [x] Jenkins gate job `arc-engine-ci` (validate → pytest → smoke → archive)
 - [x] Unit tests for load, traversal, creation, module merge, option expansion
 - [x] Smoke path: creation → traveler → start → lantern_trail → cottage
+- [x] Renovate weekly pip updates (`renovate.json`; Monday ET; Cognee/adapter grouped, not automerged)
 
 ### Cognee lore
 - [x] Story-lore normalize/export (`engine/lore.py`, `scripts/export_world_lore.py`)
